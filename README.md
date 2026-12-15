@@ -1,10 +1,15 @@
-# Farmer Market Portal
+# Harvest — Local Farmers Market
 
-A marketplace concept connecting farmers and vendors.
+A responsive, public demo marketplace connecting nearby growers and shoppers.
 
-- [Public project page](./index.html)
-- [Sign in or create an account](./auth.html)
-- [Authentication setup guide](./setup.html)
-- [Setup notes in Markdown](./AUTH_SETUP.md)
+## Try the demo
 
-Authentication uses Supabase email/password. The repository contains public configuration placeholders only; a Supabase project must be connected before sign-in works. Never place a Supabase secret/service-role key in the browser code.
+Open the site and browse sample listings. Search by produce or farm, filter by category, add items to the basket, and adjust quantities. The basket is stored in your browser. Checkout is intentionally a demo action; it does not take payment or place a real order.
+
+## Sign-in
+
+The repository also includes a Supabase email/password sign-in flow in `auth.html`. Sign-in remains disabled until a Supabase project is connected. Follow [AUTH_SETUP.md](AUTH_SETUP.md) to configure it. Never put a Supabase secret or service-role key in a public browser app.
+
+## Publish
+
+GitHub Actions deploys this repository to GitHub Pages. Enable **Settings → Pages → Build and deployment → GitHub Actions** once, then each push to `main` publishes the site.
