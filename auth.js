@@ -47,10 +47,6 @@ function setMode(nextMode) {
   announce("");
 }
 
-function cleanError(error) {
-  return error?.message || "Something went wrong. Please try again.";
-}
-
 let supabase = null;
 if (configured()) {
   supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -75,15 +71,15 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  const submittedMode = mode;
   submitButton.disabled = true;
-  const label = submitButton.textContent;
   submitButton.textContent = "Please wait…";
   announce("");
 
   try {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-    if (mode === "signup") {
+    if (submittedMode === "signup") {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -96,36 +92,38 @@ form.addEventListener("submit", async (event) => {
       } else {
         announce("Check your email for a confirmation link, then return here to sign in.", "success");
       }
-    } else if (mode === "signin") {
+    } else if (submittedMode === "signin") {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       announce("Signed in successfully.", "success");
       await showSession(data.session);
-    } else if (mode === "reset-email") {
+    } else if (submittedMode === "reset-email") {
       const redirectTo = new URL(window.location.pathname, window.location.origin);
       redirectTo.searchParams.set("mode", "update-password");
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: redirectTo.href });
       if (error) throw error;
       announce("If an account exists for that address, a password reset email is on its way.", "success");
-    } else if (mode === "update-password") {
+    } else if (submittedMode === "update-password") {
       if (password !== confirmInput.value) throw new Error("The passwords do not match.");
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
+      await supabase.auth.signOut();
       window.history.replaceState({}, document.title, window.location.pathname);
       setMode("signin");
-      announce("Password updated. You can now sign in with it.", "success");
+      announce("Password updated. Sign in with your new password.", "success");
     }
   } catch (error) {
-    announce(cleanError(error), "error");
+    announce(error?.message || "Something went wrong. Please try again.", "error");
   } finally {
     submitButton.disabled = !supabase;
-    submitButton.textContent = label;
-    if (mode !== "signin" && mode !== "signup" && mode !== "reset-email" && mode !== "update-password") setMode("signin");
+    if (mode === submittedMode) {
+      submitButton.textContent = mode === "signup" ? "Create account" : mode === "reset-email" ? "Send reset link" : mode === "update-password" ? "Save new password" : "Sign in";
+    }
   }
 });
 
 async function showSession(session) {
-  if (!session?.user) return;
+  if (!session?.user || mode === "update-password") return;
   $("#accountEmail").textContent = session.user.email || "Signed-in account";
   $("#accountPanel").hidden = false;
   form.hidden = true;
@@ -137,7 +135,7 @@ async function showSession(session) {
 $("#signOutButton").addEventListener("click", async () => {
   if (!supabase) return;
   const { error } = await supabase.auth.signOut();
-  if (error) announce(cleanError(error), "error");
+  if (error) announce(error.message || "Could not sign out. Please try again.", "error");
   $("#accountPanel").hidden = true;
   form.hidden = false;
   setMode("signin");
@@ -145,8 +143,8 @@ $("#signOutButton").addEventListener("click", async () => {
 
 if (supabase) {
   const { data: { session } } = await supabase.auth.getSession();
-  if (session) await showSession(session);
+  if (session && mode !== "update-password") await showSession(session);
   supabase.auth.onAuthStateChange((_event, nextSession) => {
-    if (nextSession) showSession(nextSession);
+    if (nextSession && mode !== "update-password") showSession(nextSession);
   });
 }
