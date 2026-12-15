@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c32">
+  <title>Authentication setup · Farmer Market Portal</title>
+  <style>
+    :root{color-scheme:light;--ink:#17352d;--muted:#60736c;--paper:#f5f5ed;--card:#fffef9;--line:#dce4d9;--green:#176b4b;--pale:#e7f1e8;--gold:#d9a441}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:#123c32;color:#f8f7ed;padding:1.2rem max(1.25rem,calc((100vw - 920px)/2))}
+    header a{color:#e7f1e8;text-decoration:none}main{width:min(100% - 2rem,860px);margin:2.5rem auto 4rem}
+    .eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:750}
+    h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:2.5rem;line-height:1.15;margin:.4rem 0 1rem}h2{font-size:1.6rem;margin:2rem 0 .5rem}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.5rem;margin:1rem 0}
+    .notice{background:#fff7e5;border-left:5px solid var(--gold);padding:1rem 1.2rem;border-radius:10px}
+    code{background:var(--pale);padding:.12rem .35rem;border-radius:4px;overflow-wrap:anywhere}
+    a{color:var(--green);font-weight:650}.cta{display:inline-block;background:var(--green);color:white;text-decoration:none;border-radius:9px;padding:.7rem 1rem;margin:.4rem .5rem .4rem 0}
+    footer{border-top:1px solid var(--line);padding:1.2rem max(1.25rem,calc((100vw - 860px)/2));color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header><a href="./">← Farmer Market Portal</a></header>
+  <main>
+    <div class="eyebrow">Authentication setup</div>
+    <h1>Connect Supabase Auth</h1>
+    <p>The sign-in page is ready, but it is intentionally disabled until you connect a Supabase project. This keeps the public site from pretending that authentication works before it has a real identity provider.</p>
+    <div class="notice"><strong>Never add a Supabase secret or service-role key to this repository.</strong> The site is public. It only needs the project URL and publishable key, which are intended for browser clients. Protect database data with Row Level Security.</div>
+
+    <section class="card">
+      <h2>1. Create a Supabase project</h2>
+      <p>Create a project in Supabase. From the project settings, copy its project URL and a <strong>publishable key</strong> beginning with <code>sb_publishable_</code>.</p>
+      <p>Edit <a href="https://github.com/shambhavi-2007/farmer-market-portal/blob/main/supabase-config.js">supabase-config.js in GitHub</a> and replace the two placeholders:</p>
+      <pre><code>export const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YOUR_PUBLIC_KEY";</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>2. Allow the website's email redirects</h2>
+      <p>In Supabase, open <strong>Authentication → URL Configuration</strong>. Set the Site URL to the published site and add the full authentication page URL to the allowed redirect URLs. For this repository, that will be:</p>
+      <p><code>https://shambhavi-2007.github.io/farmer-market-portal/auth.html</code></p>
+      <p>Also add the exact local development URL if you test locally. Signup confirmation and password recovery both return to <code>auth.html</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Enable email authentication</h2>
+      <p>In Supabase's Authentication settings, keep email confirmation enabled. Configure a production SMTP provider before inviting real users; the default email service is intended for limited testing and has low rate limits.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Publish and verify</h2>
+      <p>Commit the public URL and publishable key configuration. Once GitHub Pages is enabled for this repository, the workflow publishes the site. Then try account creation, email confirmation, sign-in, password reset, and sign-out.</p>
+    </section>
+
+    <section class="card">
+      <h2>Security boundary</h2>
+      <p>Supabase Auth verifies passwords and issues sessions. The Supabase browser client persists session tokens on the user's device. This repository currently has no marketplace database, API, or role system, so a session does not secure nonexistent marketplace resources. When data is added, define Row Level Security policies and enforce privileged operations on a trusted server.</p>
+      <p>See the official <a href="https://supabase.com/docs/guides/auth/passwords">password authentication guide</a> and <a href="https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys">publishable key guidance</a>.</p>
+    </section>
+    <a class="cta" href="auth.html">Open sign-in</a><a href="AUTH_SETUP.md">Read setup in Markdown</a>
+  </main>
+  <footer>Farmer Market Portal · Static frontend with Supabase Auth</footer>
+</body>
+</html>
