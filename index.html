@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c32">
+  <meta name="description" content="Repository notes for the Farmer Market Portal, including its current authentication status.">
+  <title>Farmer Market Portal · Repository Notes</title>
+  <style>
+    :root { color-scheme: light; --ink: #17352d; --muted: #60736c; --paper: #f5f5ed; --card: #fffef9; --line: #dce4d9; --green: #176b4b; --pale: #e7f1e8; --gold: #d9a441; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { background: #123c32; color: #f8f7ed; padding: 4.5rem max(1.25rem, calc((100vw - 1080px)/2)) 4rem; position: relative; overflow: hidden; }
+    header:after { content: ""; position: absolute; width: 330px; height: 330px; border: 1px solid #ffffff2b; border-radius: 50%; right: 9%; top: -170px; box-shadow: 0 0 0 38px #ffffff0c, 0 0 0 78px #ffffff0a; }
+    .eyebrow { color: #c4dfbb; text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; font-weight: 700; }
+    h1 { font: 500 clamp(2.3rem, 6vw, 4.5rem)/1.08 Georgia, serif; max-width: 760px; margin: .65rem 0 1rem; letter-spacing: -.03em; }
+    header p { max-width: 620px; color: #d7e4d7; font-size: 1.1rem; }
+    main { width: min(100% - 2.5rem, 1000px); margin: 2.6rem auto 4rem; }
+    .status { display: flex; gap: 1rem; align-items: flex-start; background: #fff7e5; border: 1px solid #ead8ac; border-left: 5px solid var(--gold); border-radius: 12px; padding: 1.1rem 1.35rem; margin-bottom: 2rem; }
+    .status strong { display: block; font-size: 1.05rem; }
+    .status p { margin: .2rem 0 0; color: #5f5746; }
+    h2 { font: 500 1.8rem/1.2 Georgia, serif; margin: 2.4rem 0 .8rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.25rem; }
+    article h3 { margin: 0 0 .45rem; color: var(--green); font-size: 1rem; }
+    article p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .flow { display: flex; align-items: stretch; gap: .7rem; flex-wrap: wrap; margin: 1.2rem 0; }
+    .step { flex: 1 1 190px; background: var(--pale); border-radius: 12px; padding: 1rem; }
+    .step b { display: block; margin-bottom: .3rem; }
+    .arrow { align-self: center; color: #98aa9f; font-size: 1.3rem; }
+    .note { color: var(--muted); }
+    a { color: var(--green); font-weight: 650; }
+    footer { border-top: 1px solid var(--line); padding: 1.25rem max(1.25rem, calc((100vw - 1000px)/2)); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); margin: -.5rem auto; } header { padding-top: 3rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Farmer Market Portal · Repository guide</div>
+    <h1>What the repository currently contains</h1>
+    <p>A quick, code-based guide to the project and its authentication status.</p>
+  </header>
+  <main>
+    <section class="status" aria-label="Authentication status">
+      <div aria-hidden="true">●</div>
+      <div><strong>No authentication implementation is present in this repository.</strong>
+        <p>The default branch contains only a README. There are no login routes, user models, credential handlers, token utilities, or auth provider settings to trace.</p>
+      </div>
+    </section>
+
+    <h2>Project components</h2>
+    <div class="grid">
+      <article><h3>README.md</h3><p>Describes the project as a website connecting farmers and vendors.</p></article>
+      <article><h3>Application code</h3><p>No frontend, backend, API routes, or application framework files are present in the repository.</p></article>
+      <article><h3>Authentication</h3><p>No sign-in or sign-up screens, identity provider integration, or access-control code is present.</p></article>
+    </div>
+
+    <h2>Request flow</h2>
+    <p class="note">There is no authentication request flow implemented to follow. A real flow would need to be added across the client, server or identity provider, and protected endpoints.</p>
+    <div class="flow" aria-label="Current repository flow">
+      <div class="step"><b>1 · Browser request</b>No application routes are included.</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="step"><b>2 · Authentication check</b>No credential verification or token issuance exists.</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="step"><b>3 · Protected data</b>No API or protected resource code exists.</div>
+    </div>
+
+    <h2>Credentials and tokens</h2>
+    <p>The checked repository contains no credential storage, password hashing, cookies, session handling, access or refresh tokens, or secret configuration. This page does not add login; it documents the repository as it exists.</p>
+    <p>To review or extend the source, visit the <a href="https://github.com/shambhavi-2007/farmer-market-portal">GitHub repository</a>.</p>
+  </main>
+  <footer>Repository snapshot reviewed December 15, 2026 · This page describes files present on the default branch.</footer>
+</body>
+</html>
