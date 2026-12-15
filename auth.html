@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c32">
+  <title>Sign in · Farmer Market Portal</title>
+  <style>
+    :root { color-scheme: light; --ink:#17352d; --muted:#60736c; --paper:#f5f5ed; --card:#fffef9; --line:#dce4d9; --green:#176b4b; --pale:#e7f1e8; --gold:#d9a441; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    header { padding:1.2rem max(1.25rem,calc((100vw - 1080px)/2)); background:#123c32; color:#f8f7ed; }
+    header a { color:#e7f1e8; text-decoration:none; }
+    main { width:min(100% - 2rem,520px); margin:3rem auto; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:clamp(1.25rem,5vw,2rem); box-shadow:0 12px 40px #17352d0c; }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; font-weight:750; }
+    h1 { font:500 2.25rem/1.15 Georgia,serif; margin:.45rem 0; }
+    .sub { color:var(--muted); margin:.4rem 0 1.4rem; }
+    .notice { background:#fff7e5; border:1px solid #ead8ac; border-radius:10px; padding:.85rem 1rem; color:#5f5746; margin:1rem 0; font-size:.92rem; }
+    .notice a { color:var(--green); }
+    .tabs { display:flex; gap:.5rem; padding:.25rem; border-radius:12px; background:var(--pale); margin:1.2rem 0; }
+    button,input { font:inherit; }
+    .tabs button { flex:1; border:0; border-radius:9px; padding:.65rem .5rem; color:var(--ink); background:transparent; cursor:pointer; font-weight:650; }
+    .tabs button[aria-pressed="true"] { background:white; box-shadow:0 1px 4px #17352d18; }
+    label { display:block; font-weight:650; margin:.9rem 0 .35rem; }
+    input { width:100%; border:1px solid #bdcbbf; border-radius:9px; padding:.75rem .8rem; background:white; color:var(--ink); }
+    input:focus,button:focus-visible,a:focus-visible { outline:3px solid #d9a441; outline-offset:2px; }
+    .primary { width:100%; margin-top:1.15rem; border:0; border-radius:10px; padding:.82rem 1rem; background:var(--green); color:white; font-weight:700; cursor:pointer; }
+    .primary:disabled { opacity:.55; cursor:not-allowed; }
+    .link-button { display:block; margin:.9rem auto 0; border:0; background:transparent; color:var(--green); text-decoration:underline; cursor:pointer; }
+    .message { min-height:1.5rem; margin:.85rem 0 0; color:var(--muted); }
+    .message[data-kind="error"] { color:#a12d24; }
+    .message[data-kind="success"] { color:#176b4b; }
+    .signed-in { border:1px solid var(--line); background:var(--pale); border-radius:12px; padding:1rem; }
+    .signed-in button { border:1px solid var(--line); background:white; color:var(--ink); border-radius:8px; padding:.55rem .8rem; cursor:pointer; }
+    .small { color:var(--muted); font-size:.87rem; margin-top:1.4rem; }
+    footer { text-align:center; padding:1rem; color:var(--muted); font-size:.88rem; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <header><a href="./">← Farmer Market Portal</a></header>
+  <main>
+    <section class="card">
+      <div class="eyebrow">Farmer Market Portal</div>
+      <h1 id="heading">Welcome back</h1>
+      <p class="sub" id="intro">Sign in with your email and password.</p>
+
+      <div class="notice" id="setupNotice" role="status" hidden>
+        Authentication is built with Supabase, but this site is not connected to a Supabase project yet. Follow <a href="AUTH_SETUP.md">the setup guide</a> to connect it. Do not put a service-role or secret key in this public site.
+      </div>
+
+      <div class="tabs" id="tabs" role="group" aria-label="Authentication mode">
+        <button type="button" data-mode="signin" aria-pressed="true">Sign in</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+
+      <form id="authForm">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        <div id="passwordFields">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+          <div id="confirmWrap" hidden>
+            <label for="confirmPassword">Confirm new password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8">
+          </div>
+        </div>
+        <button class="primary" id="submitButton" data-auth-submit type="submit">Sign in</button>
+      </form>
+      <button class="link-button" id="forgotButton" type="button">Forgot your password?</button>
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+
+      <section class="signed-in" id="accountPanel" hidden>
+        <strong>You’re signed in.</strong>
+        <p id="accountEmail"></p>
+        <p class="small">This repository does not yet contain marketplace data or protected API routes. Sign-in identifies your account; it does not grant access to data that has not been built.</p>
+        <button id="signOutButton" type="button">Sign out</button>
+      </section>
+
+      <p class="small">Passwords are submitted to Supabase Auth over HTTPS. This static site does not store or log passwords. See the <a href="AUTH_SETUP.md">setup and security notes</a>.</p>
+    </section>
+  </main>
+  <footer><a href="./">Project overview</a> · <a href="https://github.com/shambhavi-2007/farmer-market-portal">Source on GitHub</a></footer>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
